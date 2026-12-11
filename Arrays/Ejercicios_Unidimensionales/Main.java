@@ -9,6 +9,18 @@ public class Main {
 
     public static void main(String[] args) {
         ejercicio1();
+        ejercicio2();
+        ejercicio3();
+        ejercicio4();
+        ejercicio5();
+        ejercicio6();
+        repaso1();
+        repaso2();
+        repaso3();
+        
+        
+
+
     }
 
     static void mostrar(int[] v, int n) {
@@ -80,7 +92,7 @@ public class Main {
     }
 
     static void ejercicio3(){
-        int[] numeros=new int[10]; 
+        int[] numeros=new int[10];
 
         for(int i=0;i<numeros.length;i++){
             System.out.println("numero "+(i+1)+": ");
@@ -92,5 +104,120 @@ public class Main {
         }
     }
 
-    static
+    static void ejercicio4(){
+        int[] vector = new int[10];
+        int posMayor = 0;
+
+        for(int i=0; i < vector.length;i++){
+            vector[i]=r.nextInt(100)+1;
+        }
+        for(int i=0;i< vector.length;i++){
+            System.out.println("Posicion "+(i+1)+": "+vector[i]);
+            if(vector[i]> vector[posMayor]){
+                posMayor=i;
+            }
+        }
+        System.out.println("El mayor es " + vector[posMayor] + " y está en la posición " + posMayor);
+
+    }
+
+    static boolean esCapicua(int[] v) {
+        int ini = 0, fin = v.length - 1;
+        while (ini < fin) {
+            if (v[ini] != v[fin]) return false;
+            ini++;
+            fin--;
+        }
+        return true;
+    }
+
+    static void ejercicio5() {
+        int[] digitos = new int[5];
+        for (int i = 0; i < digitos.length; i++) {
+                digitos[i] = r.nextInt(10); // una sola cifra: 0 a 9
+            }
+            System.out.print("Vector generado: ");
+            mostrar(digitos, digitos.length);
+            System.out.print("Vector generado: ");
+            mostrar(digitos, digitos.length);
+            System.out.println(esCapicua(digitos) ? "Es capicúa" : "No es capicúa");
+            int[] prueba = {1, 2, 3, 2, 1};
+            System.out.print("Vector de prueba: ");
+            mostrar(prueba, prueba.length);
+           System.out.println(esCapicua(prueba) ? "Es capicúa" : "No es capicúa");
+
+    }
+
+    static void ejercicio6(){
+        double[] tiempoEquipo = new double[10];
+
+        for(int dorsal=1;dorsal<=100;dorsal ++){
+            System.out.println("Marca del dorsal "+dorsal+" (minutos): ");
+            double marca=r.nextDouble(10);
+            int eqipo=(dorsal)%10;
+            tiempoEquipo[eqipo]+=marca;
+        }
+        for (int i = 1; i < tiempoEquipo.length; i++) {
+        System.out.println("Equipo " + i  + ": " + tiempoEquipo[i] + " minutos");
+        }
+        System.out.println("Equipo 10: "+ tiempoEquipo[0]+ " minutos.");
+    }
+
+    static void repaso1(){
+        int[] vector = new int[50];
+        int posicion= -1;
+
+        for(int i=0;i<vector.length;i++){
+            System.out.println("vector "+(i+1)+":");
+            vector[i]=r.nextInt(10)+1;
+        }
+        for (int i = 0; i < vector.length && posicion == -1; i++) {
+                if (vector[i] == 0) posicion = i;
+            }
+        if (posicion != -1) {
+            System.out.println("El primer cero está en la posición " + posicion);
+         } else {
+            System.out.println("No hay ningún cero");
+         }
+
+    }
+
+    static void repaso2() {
+        int[] vector = new int[10];
+        int cuantos = 0;
+    
+        for (int i = 0; i < vector.length; i++) {
+            vector[i] = r.nextInt(1000)+1;
+            System.out.print("vector[" + i + "]: "+vector[i]);
+        }
+        for (int i = 0; i < vector.length; i++) {
+            if (vector[i] > 10) {
+                System.out.println("Posición " + i + ": " + vector[i]);
+                cuantos++;
+            }
+        }
+        System.out.println("Hay " + cuantos + " elementos mayores que 10");
+    }
+
+    static void repaso3() {
+        int[] p = new int[10];
+        int[] v = new int[10];
+        int j = 0;
+    
+        for (int i = 0; i < p.length; i++) {
+            System.out.print("p[" + i + "]: ");
+            p[i] = tec.nextInt();
+        }
+        System.out.print("P = ");
+        mostrar(p, p.length);
+        for (int i = 0; i < p.length; i++) {
+            if (p[i] > 10) {
+                v[j] = p[i];
+                j++;
+            }
+        }
+        System.out.print("V = ");
+        mostrar(v, j);
+    }
+
 }
